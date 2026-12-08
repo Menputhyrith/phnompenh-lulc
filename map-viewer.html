@@ -11,7 +11,7 @@
 <footer><span>Phnom Penh urban planning resources</span><span id="hint">Zoom or drag to explore · Esc to exit fullscreen</span></footer></main>
 <script>
 "use strict";
-const data={infrastructure:{title:"Infrastructure Master Plan 2035",file:"Infrastructure_HD.pdf",pdf:true,preview:"Infrastructure_2035.webp"},climate:{title:"Urban Climate Map 2022",file:"Climate_HD.pdf",pdf:true,preview:"Climate.jpg"},flood:{title:"Flood Map",file:"Flood_HD.png"},fecal:{title:"Fecal Sludge Treatment Plant",file:"Planned and Realization.jpg"},khans:{title:"Phnom Penh Divided in Khans",file:"Mapofphnompenh.jpg"},master:{title:"Land Use Master Plan 2035",file:"PhnomPenh_LandUseMasterPlan.pdf",pdf:true}};
+const data={infrastructure:{title:"Phnom Penh Infrastructure Master Plan 2035",file:"Infrastructure_HD.pdf",pdf:true,preview:"Infrastructure_2035.webp"},climate:{title:"Phnom Penh Urban Climate Map 2022",file:"Climate_HD.pdf",pdf:true,preview:"Climate.jpg"},flood:{title:"Phnom Penh High-Risk Areas Map 2025",file:"Flood_HD.png"},fecal:{title:"Phnom Penh Fecal Sludge Treatment Plant Plans",file:"Planned and Realization.jpg"},khans:{title:"Phnom Penh Administrative Districts (Khans) Map",file:"Mapofphnompenh.jpg"},master:{title:"Phnom Penh Land Use Master Plan 2035",file:"PhnomPenh_LandUseMasterPlan.pdf",pdf:true}};
 const $=id=>document.getElementById(id),app=$("app"),vp=$("viewport"),img=$("map"),stage=$("stage");
 let key=new URLSearchParams(location.search).get("map");if(key==="bus"){location.replace("bus.html?v=27");}if(!Object.prototype.hasOwnProperty.call(data,key))key="climate";
 const mobile=matchMedia("(max-width:767px),(max-height:540px) and (max-width:950px)");
