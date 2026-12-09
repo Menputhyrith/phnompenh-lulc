@@ -1,0 +1,50 @@
+{
+  "projection": "EPSG:3857",
+  "imageExtent": [
+    11657397.521210441,
+    1279706.7631610904,
+    11693457.521210441,
+    1315676.7631610904
+  ],
+  "width": 3606,
+  "height": 3597,
+  "source": "User-supplied shapefile; rasterized at 10 m in EPSG:32648 and reprojected nearest neighbor to EPSG:3857",
+  "classes": [
+    {
+      "value": 1,
+      "file": "Urban_Builtup.png",
+      "label": "Built-up",
+      "color": "#FF0000"
+    },
+    {
+      "value": 2,
+      "file": "Agriculture.png",
+      "label": "Agriculture",
+      "color": "#FFFF00"
+    },
+    {
+      "value": 3,
+      "file": "Water.png",
+      "label": "Water",
+      "color": "#0066FF"
+    },
+    {
+      "value": 4,
+      "file": "Vegetation.png",
+      "label": "Vegetation / Trees",
+      "color": "#267300"
+    },
+    {
+      "value": 5,
+      "file": "Vacant_Land.png",
+      "label": "Vacant Land",
+      "color": "#FFA500"
+    },
+    {
+      "value": 6,
+      "file": "Grassland.png",
+      "label": "Grassland",
+      "color": "#55DD00"
+    }
+  ]
+}
