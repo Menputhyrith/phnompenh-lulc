@@ -600,6 +600,13 @@ body.mobile-map-ready #map-method-note .producer-grid{grid-template-columns:repe
     body.mobile-map-ready #lulc-class-panel .swatch {width: 21px;height: 21px;}
 }
 
+/* Right-side display controls; mobile keeps its existing bottom sheet. */
+body:not(.mobile-map-ready) #map-label-controls,
+body:not(.mobile-map-ready) #map-label-open {left: auto;right: 160px;top: 90px;}
+body:not(.mobile-map-ready) #map-label-controls {width: 258px;}
+@media (min-width: 768px) and (max-width: 1050px) {
+    body:not(.mobile-map-ready) #map-label-controls {width: 210px;}
+}
 </style>
 </head>
 
@@ -897,20 +904,34 @@ body.mobile-map-ready #map-method-note .producer-grid{grid-template-columns:repe
 
         // Position controls dynamically
         function positionMapLabels() {
-            var lulc = document.getElementById("lulc-class-panel");
             var labels = document.getElementById("map-label-controls");
             var openButton = document.getElementById("map-label-open");
+            var title = document.getElementById("map-title-box");
+            var logos = document.getElementById("map-logo-panel");
+            var shortcut = document.querySelector(".atlas-shortcut");
 
-            if (!lulc || !labels || !openButton || document.body.classList.contains("mobile-map-ready")) return;
+            if (!labels || !openButton || document.body.classList.contains("mobile-map-ready")) return;
 
-            var rect = lulc.getBoundingClientRect();
-            var top = Math.round(rect.bottom + 10);
-            var left = window.innerWidth <= 600 ? "6px" : "12px";
+            var top = Math.max(90, title ? Math.ceil(title.getBoundingClientRect().bottom) + 12 : 90);
+            var right = 18;
+            var bottom = window.innerHeight - 18;
+            if (shortcut && shortcut.getBoundingClientRect().height) {
+                bottom = Math.min(bottom, Math.floor(shortcut.getBoundingClientRect().top) - 12);
+            }
+            if (logos && !logos.classList.contains("hidden")) {
+                var logoRect = logos.getBoundingClientRect();
+                if (logoRect.width > 0 && logoRect.height > 0) {
+                    right = Math.ceil(window.innerWidth - logoRect.left) + 12;
+                }
+            }
+
             labels.style.top = top + "px";
             openButton.style.top = top + "px";
-            labels.style.left = left;
-            openButton.style.left = left;
-            labels.style.maxHeight = Math.max(58, window.innerHeight - top - 18) + "px";
+            labels.style.left = "auto";
+            openButton.style.left = "auto";
+            labels.style.right = right + "px";
+            openButton.style.right = right + "px";
+            labels.style.maxHeight = Math.max(58, bottom - top) + "px";
         }
 
         // Province Layer Toggle
@@ -949,6 +970,7 @@ body.mobile-map-ready #map-method-note .producer-grid{grid-template-columns:repe
                 } else {
                     logoPanel.classList.add("hidden");
                 }
+                positionMapLabels();
             }
         });
 
@@ -997,8 +1019,17 @@ body.mobile-map-ready #map-method-note .producer-grid{grid-template-columns:repe
         });
 
         positionMapLabels();
-        if ("ResizeObserver" in window) new ResizeObserver(positionMapLabels).observe(document.getElementById("lulc-class-panel"));
+        if ("ResizeObserver" in window) {
+            var controlsPositionObserver = new ResizeObserver(positionMapLabels);
+            ["map-logo-panel", "map-title-box"].forEach(function(id) {
+                var element = document.getElementById(id);
+                if (element) controlsPositionObserver.observe(element);
+            });
+            var atlasShortcut = document.querySelector(".atlas-shortcut");
+            if (atlasShortcut) controlsPositionObserver.observe(atlasShortcut);
+        }
         setTimeout(positionMapLabels, 100);
+        window.addEventListener("load", positionMapLabels);
     </script>
 
 <a class="atlas-shortcut" href="planning.html?v=27" aria-label="Open urban planning map and resource library"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#e6eff5"/><path d="M7 10L14 7L22 10L29 7V26L22 29L14 26L7 29Z" fill="none" stroke="#215778" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 7V26M22 10V29" stroke="#215778" stroke-width="1.8"/></svg><span><small>PHNOM PENH ATLAS</small><strong>Urban Planning Maps</strong><span class="atlas-shortcut-desc">Explore maps &amp; resources</span></span><span class="atlas-arrow" aria-hidden="true">→</span></a>
