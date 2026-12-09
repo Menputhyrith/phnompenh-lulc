@@ -607,6 +607,11 @@ body:not(.mobile-map-ready) #map-label-controls {width: 258px;}
 @media (min-width: 768px) and (max-width: 1050px) {
     body:not(.mobile-map-ready) #map-label-controls {width: 210px;}
 }
+/* Display-only antialiasing for classified imagery. Isolated from vector boundaries. */
+.lulc-display-layer canvas {
+    image-rendering: auto;
+    filter: blur(0.45px);
+}
 </style>
 </head>
 
@@ -764,7 +769,7 @@ body:not(.mobile-map-ready) #map-label-controls {width: 258px;}
     <script src="styles/District_PP_5_style.js"></script>
     <script src="styles/PhnomPenh_6_style.js"></script>
 
-    <script src="./layers/layers.js?v=20261209" type="text/javascript"></script>
+    <script src="./layers/layers.js?v=20261209-smooth" type="text/javascript"></script>
 
     <script>
         // Collapse or expand the LULC panel

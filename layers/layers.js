@@ -7,10 +7,12 @@ var lulcExtent2026 = [11657397.521210441,1279706.7631610904,11693457.521210441,1
 
 // Updated six-class complete classification
 var lyr_PhnomPenh_LULC_2026_RF_0 = new ol.layer.Image({
+    className: 'ol-layer lulc-display-layer',
     opacity: 1,
     title: 'LULC 2026 - All Classes',
     source: new ol.source.ImageStatic({
         url: "./layers/All_Classes.png?v=20261209",
+        interpolate: true,
         attributions: ' ',
         projection: 'EPSG:3857',
         alwaysInRange: true,
@@ -20,11 +22,13 @@ var lyr_PhnomPenh_LULC_2026_RF_0 = new ol.layer.Image({
 
 function makeLulcClassLayer(title, file, color) {
     var layer = new ol.layer.Image({
+        className: 'ol-layer lulc-display-layer',
         opacity: 1,
         visible: false,
         title: title,
         source: new ol.source.ImageStatic({
             url: "./layers/" + file + "?v=20261209",
+            interpolate: true,
             attributions: ' ',
             projection: 'EPSG:3857',
             alwaysInRange: true,
