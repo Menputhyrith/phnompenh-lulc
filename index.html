@@ -562,6 +562,44 @@ body.mobile-map-ready #mobile-map-dock button:focus-visible,body.mobile-map-read
 body.mobile-map-ready #mobile-logo-slot .producer-caption br{display:initial}
 body.mobile-map-ready #map-method-note .producer-grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
 }
+
+/* Enlarged bilingual LULC layer selector, December 2026. */
+#lulc-class-panel {
+    width: 330px;
+    max-width: calc(100vw - 86px);
+    font-family: "Segoe UI", "Noto Sans Khmer", "Khmer OS Battambang", Battambang, Arial, sans-serif;
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(20,44,70,.19);
+}
+#lulc-class-panel .lulc-header-toggle {padding: 14px 16px;gap: 10px;}
+#lulc-class-panel .panel-heading small {font-size: 10px;letter-spacing: 1.5px;}
+#lulc-class-panel .panel-heading strong {font-size: 19px;font-weight: 700;letter-spacing: .15px;}
+#lulc-class-panel .layer-count {font-size: 12px;padding: 5px 8px;}
+#lulc-class-panel .lulc-content {padding: 12px;max-height: min(62vh, calc(100vh - 230px));}
+#lulc-class-panel .lulc-subtitle {font-size: 11px;font-weight: 650;letter-spacing: .7px;margin: 3px 5px 10px;}
+#lulc-class-panel label {min-height: 48px;gap: 11px;padding: 7px 10px;border: 1px solid transparent;border-radius: 8px;font-size: 15px;line-height: 1.5;cursor: pointer;}
+#lulc-class-panel label:focus-within {outline: 2px solid #5085a6;outline-offset: -2px;}
+#lulc-class-panel label:has(input:checked) {background: #edf4f9;border-color: #d2e1eb;}
+#lulc-class-panel input[type=checkbox] {width: 19px;height: 19px;flex: none;}
+#lulc-class-panel .swatch {width: 19px;height: 19px;border-radius: 4px;flex: none;box-sizing: border-box;}
+#lulc-class-panel .class-text {display: flex;flex-direction: column;min-width: 0;flex: 1;gap: 1px;}
+#lulc-class-panel .class-kh {font-family: "Noto Sans Khmer", "Khmer OS Battambang", Battambang, "Leelawadee UI", sans-serif;font-size: 15px;line-height: 1.55;font-weight: 600;overflow-wrap: anywhere;}
+#lulc-class-panel .class-en {font-size: 13px;line-height: 1.35;font-weight: 500;color: #536c80;}
+#lulc-class-panel .all-row {padding: 10px;margin-bottom: 7px!important;font-weight: 650;}
+@media (min-width: 768px) and (max-height: 760px) {
+    #lulc-class-panel .lulc-content {max-height: min(55vh, calc(100vh - 255px));}
+    #map-method-note {left: 354px;width: min(420px, calc(100vw - 364px));}
+}
+@media (max-width: 767px),(max-height: 540px) and (max-width: 950px) {
+    body.mobile-map-ready #lulc-class-panel {max-width: none;}
+    body.mobile-map-ready #lulc-class-panel .lulc-header-toggle {padding: 12px 16px;}
+    body.mobile-map-ready #lulc-class-panel label {min-height: 52px;padding: 9px 11px;}
+    body.mobile-map-ready #lulc-class-panel .class-kh {font-size: 16px;}
+    body.mobile-map-ready #lulc-class-panel .class-en {font-size: 13px;}
+    body.mobile-map-ready #lulc-class-panel input[type=checkbox] {width: 21px;height: 21px;}
+    body.mobile-map-ready #lulc-class-panel .swatch {width: 21px;height: 21px;}
+}
+
 </style>
 </head>
 
@@ -652,37 +690,37 @@ body.mobile-map-ready #map-method-note .producer-grid{grid-template-columns:repe
             <label>
                 <input type="checkbox" class="lulc-class-check" data-layer="lyr_LULC_Urban">
                 <span class="swatch" style="background:#FF0000"></span>
-                <span>តំបន់សំណង់ (Built-up Area)</span>
+                <span class="class-text"><span class="class-kh" lang="km">តំបន់សំណង់</span><span class="class-en" lang="en">Built-up Area</span></span>
             </label>
 
             <label>
                 <input type="checkbox" class="lulc-class-check" data-layer="lyr_LULC_Agriculture">
                 <span class="swatch" style="background:#FFFF00"></span>
-                <span>តំបន់កសិកម្ម (Agricultural Area)</span>
+                <span class="class-text"><span class="class-kh" lang="km">តំបន់កសិកម្ម</span><span class="class-en" lang="en">Agricultural Area</span></span>
             </label>
 
             <label>
                 <input type="checkbox" class="lulc-class-check" data-layer="lyr_LULC_Water">
                 <span class="swatch" style="background:#0066FF"></span>
-                <span>ផ្ទៃទឹក (Water Area)</span>
+                <span class="class-text"><span class="class-kh" lang="km">ផ្ទៃទឹក</span><span class="class-en" lang="en">Water Area</span></span>
             </label>
 
             <label>
                 <input type="checkbox" class="lulc-class-check" data-layer="lyr_LULC_Vegetation">
                 <span class="swatch" style="background:#267300"></span>
-                <span>រុក្ខជាតិបៃតង និងដើមឈើ (Vegetation / Trees)</span>
+                <span class="class-text"><span class="class-kh" lang="km">រុក្ខជាតិបៃតង និងដើមឈើ</span><span class="class-en" lang="en">Vegetation / Trees</span></span>
             </label>
 
             <label>
                 <input type="checkbox" class="lulc-class-check" data-layer="lyr_LULC_Vacant">
                 <span class="swatch" style="background:#FFA500"></span>
-                <span>ដីទំនេរ (Vacant Land)</span>
+                <span class="class-text"><span class="class-kh" lang="km">ដីទំនេរ</span><span class="class-en" lang="en">Vacant Land</span></span>
             </label>
 
             <label>
                 <input type="checkbox" class="lulc-class-check" data-layer="lyr_LULC_Grassland">
                 <span class="swatch" style="background:#55DD00"></span>
-                <span>វាលស្មៅ (Grassland)</span>
+                <span class="class-text"><span class="class-kh" lang="km">វាលស្មៅ</span><span class="class-en" lang="en">Grassland</span></span>
             </label>
         </div>
     </div>
