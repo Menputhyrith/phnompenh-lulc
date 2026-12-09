@@ -604,7 +604,7 @@ body.mobile-map-ready #map-method-note .producer-grid{grid-template-columns:repe
         <p><strong>អំពីការផលិតផែនទី៖</strong></p>
         <p>• រូបថតផ្កាយរណប ៖ Sentinel-2 ថតនៅថ្ងៃទី 31 ខែកក្កដា ឆ្នាំ 2026</p>
         <p>• កម្មវិធីផលិតផែនទី ៖ Google Earth Engine ដោយប្រើវិធីសាស្ត្រ Supervised Classification តាមរយៈរូបមន្ត Random Forest</p>
-        <p>• ភាពជឿជាក់ ៖ មានកម្រិតភាពជាក់លាក់ 90% (អាចទទួលយកបាន)</p>
+        <p>• ភាពជឿជាក់ ៖ មិនទាន់បញ្ជាក់សម្រាប់ផែនទីថ្មី (៦ ប្រភេទ)</p>
         <p>• ការបង្ហាញផែនទីក្នុងកម្មវិធី ៖ QGIS2Web</p>
 
         <div class="limitation-box">
@@ -638,7 +638,7 @@ body.mobile-map-ready #map-method-note .producer-grid{grid-template-columns:repe
     <!-- LULC class filter panel -->
     <div id="lulc-class-panel">
         <button type="button" class="lulc-header-toggle" id="lulc-toggle" aria-expanded="true" aria-controls="lulc-class-content">
-            <span class="panel-heading"><small>MAP LAYERS</small><strong>LULC 2026</strong></span><span class="layer-count">5 classes</span><span class="toggle-icon" aria-hidden="true">▾</span>
+            <span class="panel-heading"><small>MAP LAYERS</small><strong>LULC 2026</strong></span><span class="layer-count">6 classes</span><span class="toggle-icon" aria-hidden="true">▾</span>
         </button>
 
         <div class="lulc-content" id="lulc-class-content">
@@ -651,32 +651,38 @@ body.mobile-map-ready #map-method-note .producer-grid{grid-template-columns:repe
 
             <label>
                 <input type="checkbox" class="lulc-class-check" data-layer="lyr_LULC_Urban">
-                <span class="swatch" style="background:#DE3A13"></span>
+                <span class="swatch" style="background:#FF0000"></span>
                 <span>តំបន់សំណង់ (Built-up Area)</span>
             </label>
 
             <label>
                 <input type="checkbox" class="lulc-class-check" data-layer="lyr_LULC_Agriculture">
-                <span class="swatch" style="background:#E1D904"></span>
+                <span class="swatch" style="background:#FFFF00"></span>
                 <span>តំបន់កសិកម្ម (Agricultural Area)</span>
             </label>
 
             <label>
                 <input type="checkbox" class="lulc-class-check" data-layer="lyr_LULC_Water">
-                <span class="swatch" style="background:#1761D1"></span>
+                <span class="swatch" style="background:#0066FF"></span>
                 <span>ផ្ទៃទឹក (Water Area)</span>
             </label>
 
             <label>
                 <input type="checkbox" class="lulc-class-check" data-layer="lyr_LULC_Vegetation">
-                <span class="swatch" style="background:#297B18"></span>
-                <span>តំបន់បៃតង (Green Area)</span>
+                <span class="swatch" style="background:#267300"></span>
+                <span>រុក្ខជាតិបៃតង និងដើមឈើ (Vegetation / Trees)</span>
             </label>
 
             <label>
-                <input type="checkbox" class="lulc-class-check" data-layer="lyr_LULC_Shrubland">
-                <span class="swatch" style="background:#EA9B0A"></span>
+                <input type="checkbox" class="lulc-class-check" data-layer="lyr_LULC_Vacant">
+                <span class="swatch" style="background:#FFA500"></span>
                 <span>ដីទំនេរ (Vacant Land)</span>
+            </label>
+
+            <label>
+                <input type="checkbox" class="lulc-class-check" data-layer="lyr_LULC_Grassland">
+                <span class="swatch" style="background:#55DD00"></span>
+                <span>វាលស្មៅ (Grassland)</span>
             </label>
         </div>
     </div>
@@ -713,7 +719,7 @@ body.mobile-map-ready #map-method-note .producer-grid{grid-template-columns:repe
     <script src="styles/District_PP_5_style.js"></script>
     <script src="styles/PhnomPenh_6_style.js"></script>
 
-    <script src="./layers/layers.js" type="text/javascript"></script>
+    <script src="./layers/layers.js?v=20261209" type="text/javascript"></script>
 
     <script>
         // Collapse or expand the LULC panel
@@ -745,7 +751,8 @@ body.mobile-map-ready #map-method-note .producer-grid{grid-template-columns:repe
                 "lyr_LULC_Agriculture",
                 "lyr_LULC_Water",
                 "lyr_LULC_Vegetation",
-                "lyr_LULC_Shrubland"
+                "lyr_LULC_Vacant",
+                "lyr_LULC_Grassland"
             ];
 
             function hideOriginalRaster() {
@@ -764,15 +771,8 @@ body.mobile-map-ready #map-method-note .producer-grid{grid-template-columns:repe
             }
 
             function setAllMode() {
-                hideOriginalRaster();
                 hideAllClassLayers();
-
-                classLayerNames.forEach(function (name) {
-                    var layer = getLayerByName(name);
-                    if (layer && typeof layer.setVisible === "function") {
-                        layer.setVisible(true);
-                    }
-                });
+                lyr_PhnomPenh_LULC_2026_RF_0.setVisible(true);
 
                 boxes.forEach(function (box) {
                     box.checked = false;

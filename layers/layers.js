@@ -3,14 +3,14 @@ var wms_layers = [];
 // ================================================================
 // LULC 2026 - separate class layers
 // ================================================================
-var lulcExtent2026 = [11657410.000000, 1279731.100345, 11693440.000000, 1315682.657970];
+var lulcExtent2026 = [11657397.521210441,1279706.7631610904,11693457.521210441,1315676.7631610904];
 
-// Original complete classification
+// Updated six-class complete classification
 var lyr_PhnomPenh_LULC_2026_RF_0 = new ol.layer.Image({
     opacity: 1,
     title: 'LULC 2026 - All Classes',
     source: new ol.source.ImageStatic({
-        url: "./layers/PhnomPenh_LULC_2026_RF_0.png",
+        url: "./layers/All_Classes.png?v=20261209",
         attributions: ' ',
         projection: 'EPSG:3857',
         alwaysInRange: true,
@@ -24,7 +24,7 @@ function makeLulcClassLayer(title, file, color) {
         visible: false,
         title: title,
         source: new ol.source.ImageStatic({
-            url: "./layers/lulc_classes/" + file,
+            url: "./layers/" + file + "?v=20261209",
             attributions: ' ',
             projection: 'EPSG:3857',
             alwaysInRange: true,
@@ -36,18 +36,20 @@ function makeLulcClassLayer(title, file, color) {
     return layer;
 }
 
-var lyr_LULC_Urban = makeLulcClassLayer('Urban / Built-up', 'Urban_Builtup.png', '#DE3A13');
-var lyr_LULC_Agriculture = makeLulcClassLayer('Agriculture', 'Agriculture.png', '#E1D904');
-var lyr_LULC_Water = makeLulcClassLayer('Water', 'Water.png', '#1761D1');
-var lyr_LULC_Vegetation = makeLulcClassLayer('Vegetation / Forest', 'Vegetation.png', '#297B18');
-var lyr_LULC_Shrubland = makeLulcClassLayer('Shrubland', 'Shrubland.png', '#EA9B0A');
+var lyr_LULC_Urban = makeLulcClassLayer('Built-up', 'Urban_Builtup.png', '#FF0000');
+var lyr_LULC_Agriculture = makeLulcClassLayer('Agriculture', 'Agriculture.png', '#FFFF00');
+var lyr_LULC_Water = makeLulcClassLayer('Water', 'Water.png', '#0066FF');
+var lyr_LULC_Vegetation = makeLulcClassLayer('Vegetation / Trees', 'Vegetation.png', '#267300');
+var lyr_LULC_Vacant = makeLulcClassLayer('Vacant Land', 'Vacant_Land.png', '#FFA500');
+var lyr_LULC_Grassland = makeLulcClassLayer('Grassland', 'Grassland.png', '#55DD00');
 
 var lulcClassLayers = [
     lyr_LULC_Urban,
     lyr_LULC_Agriculture,
     lyr_LULC_Water,
     lyr_LULC_Vegetation,
-    lyr_LULC_Shrubland
+    lyr_LULC_Vacant,
+    lyr_LULC_Grassland
 ];
 var format_Commune_PP_1 = new ol.format.GeoJSON();
 var features_Commune_PP_1 = format_Commune_PP_1.readFeatures(json_Commune_PP_1, 
